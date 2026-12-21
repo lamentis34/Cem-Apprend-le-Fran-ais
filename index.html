@@ -1,123 +1,106 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cem apprend le français</title><style>body{margin:0;background:#10141F}*{box-sizing:border-box}input{accent-color:#83cdbb}</style></head><body><section id="atelier" lang="tr">
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cem • Français</title>
 <style>
-#atelier{max-width:1000px;margin:auto;padding:22px 16px;color:#edf1ff;font:16px/1.48 Calibri,system-ui,sans-serif}
-#atelier [hidden]{display:none}
-#atelier button,#atelier textarea{font:inherit;color:inherit;background:#192133;border:1px solid #374564;border-radius:10px;padding:8px 12px}
-#atelier button{cursor:pointer}
-#atelier button:hover,#atelier button[aria-current=true]{background:#30477d;border-color:#92adff}
-#atelier .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
-#atelier h1,#atelier h2{font:italic 34px Georgia,serif;margin:8px 0}
-#atelier h2{font-size:27px}
-#atelier small,#atelier .hint{color:#b6c3dd;font-size:14px}
-#atelier strong{color:#98e3c9}
-#atelier progress{width:100%;height:8px;accent-color:#87dfbd}
-#atelier nav{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:18px 0}
-#atelier nav button{font-size:14px;padding:8px 0}
-#atelier nav button.done{color:#98e3c9;border-color:#57a98f}
-#atelier article{display:grid;grid-template-columns:1fr 1.14fr;gap:18px}
-#atelier .sheet{background:#171e2e;border:1px solid #2d3953;border-radius:16px;padding:18px;min-width:0}
-#atelier label{display:flex;gap:9px;align-items:flex-start;margin:14px 0;cursor:pointer}
-#atelier input{width:18px;height:18px;flex:none;margin:3px 0}
-#atelier input:checked+span{color:#98e3c9}
-#atelier textarea{width:100%;resize:vertical;background:#10141f;line-height:1.6;margin-top:8px}
-#atelier p{margin:8px 0}
-@media(max-width:700px){#atelier article{grid-template-columns:1fr}#atelier nav button{font-size:12px}#atelier .sheet{padding:13px}#atelier{padding:14px 10px}}
-</style>
-<div class="row"><strong>FRANÇAIS &nbsp; / &nbsp; ALTER EGO 1</strong><button id="switchPlan">Cahier ve kartlar →</button></div>
-<aside id="review" hidden>
-<h1>Révisions</h1>
-<p>4–31 Ocak · Haftada bir özel ders ve bir bireysel çalışma. Şubatta yalnızca özel ders.</p>
-<div class="sheet"><strong>İkinci gün · 45 dakika</strong>
-<p>20 dk son dersten bir konu · 15 dk eski bir hata için Cahier’den 1–2 alıştırma · 10 dk kısa metin. A2 başlayana kadar ilk 20 dakikada hocanın düzeltmelerini kullan.</p>
-<small>Diğer günlerde isteğe bağlı 10 dk • Üç cümle günlük, kısa bir kayıt veya kelime kartları arasından birini seç.</small></div>
-<h2>Cahier d’activités</h2>
-<p class="hint">Alter Ego + 1 · A1. Başlıklar çalışma önerileridir. Sadece ihtiyaç duyduğun konuyu seç. <a style="color:#a9c5ff" href="https://alteregoplus.hachettefle.fr/alter-ego-%2B-1_cahier-d-activites_fr.html" target="_blank" rel="noopener">Hachette ses kayıtları ↗</a></p>
-<article><div class="sheet"><select id="dossier" aria-label="Dossier seç" style="font:inherit;background:#10141f;color:white;padding:10px;width:100%"></select>
-<div id="lessons"></div><small>İlgili leçonda kelime, gramer veya iletişim alıştırması seç. Yanlışını düzelt ve kendi cümleni kur.</small>
-<textarea id="memo" rows="3" placeholder="Leçon, aktivite numarası ve örnek cümlem…" aria-label="Tekrar notu"></textarea><small id="msg"></small></div>
-<div class="sheet"><strong id="cardno"></strong><h2 id="front"></h2><p id="back" hidden lang="fr"></p>
-<div class="row"><button id="flip">Cevabı göster</button><button id="next">Sonraki →</button></div><p class="hint">Önce Fransızcasını söyle, sonra kartı aç. Kelimeyi kendi hayatından bir cümlede kullan.</p></div></article></aside><div id="work">
-<h1>Atelier d’écriture</h1>
-<div class="row"><small>21 Aralık 2026 – 3 Ocak 2027 · 14 gün</small><b id="stats"></b></div>
-<progress id="meter" max="70" aria-label="Tamamlanan adımlar"></progress>
-<nav aria-label="Çalışma günleri" id="dates"></nav>
-<details id="reports" class="sheet" style="margin-bottom:14px"><summary style="cursor:pointer">Word · Hocaya haber verme takibi</summary><p>Her yazıyı aynı DOCX’e ekle. Haber verdikten sonra işaretle. Site mesaj göndermez.</p><label><input type="checkbox">24 Aralık · Metin 1–4</label><label><input type="checkbox">28 Aralık · Metin 5–7</label><label><input type="checkbox">1 Ocak · Metin 8–9</label><small>3 Ocak · Son düzeltmeler varsa güncel dosyayı paylaş.</small></details>
-<article>
-<div class="sheet"><strong id="day"></strong><h2 id="subject"></h2><div id="steps"></div>
-<small>Fiiller için PDF’nin 28–29. sayfalarında soldan sağa ilerle. Türkçesini hatırla, zorları işaretle ve ikisini cümlede kullan.</small></div>
-<div class="sheet">
-<div class="row"><strong id="format"></strong><small id="count"></small></div>
-<p id="prompt"></p><small>Asıl metni Word’e yaz. Buraya kopyalarsan kelimeleri sayabilirsin.</small>
-<textarea id="draft" rows="8" lang="fr" aria-label="Fransızca metin" placeholder="Brouillon facultatif…" spellcheck="true"></textarea>
-<small id="check"></small>
-<textarea id="errors" rows="3" aria-label="Hata defteri" placeholder="Hata → doğrusu → nedeni veya hocama sorum"></textarea>
-<div class="row"><small id="saved" role="status"></small><button id="download">Tümünü indir (.txt)</button></div>
-</div></article>
-<p class="hint">İşaretler ve yazılar yalnızca bu tarayıcıda tutulur. Word dosyan bu sayfayla eşitlenmez. Düzenli olarak indir.</p>
-</div></section>
-
-<script>
-(()=>{
-const plan=[[35,"Portrait de Thomas","1",0,"1.1 · 2.1–2.4 · 3.1–3.3","Kendini tanıttığın üç cümleyi il ile söyle. Être ve avoir çekimlerini hatırla.","Festival sitesi için Thomas Puissat’yı tanıt. Anvers, Belçika doğumlu, 36 yaşında, Marsilya’da yaşıyor. Müzik ve sinema ilgisini çekiyor. Fransızca, İtalyanca ve Japonca konuşuyor.","Adı, doğumu, yaşı, şehri, ilgi alanları ve dilleri var mı?","Fiche 30 · 1–2 • Sıfatlarda tekil ve çoğul"],[55,"Une amitié","5",40,"3.4 · 5.1 · 6.2–6.4 · 7.5","Mon, ma, mes ile üç örnek kur. Bir kişilik sıfatı ve iki sıklık ifadesi seç.","Dostluk Günü için bir internet sitesinde arkadaşını tanıt. Birlikte sıklıkla yaptığınız şeylerden bahset.","Arkadaşını tarif ettin mi? Birlikte yaptığınız en az iki etkinlik var mı?","Fiche 30 · 3–5 • Sıfat uyumu"],[40,"Mon quartier","2",40,"5.2–5.3 · 5.7 · 7.1–7.3","Mahallenden iki yer ve günlük rutininden üç saat seç. Dönüşlü fiilleri sesli çek.","Fransız arkadaşına yeni şehrindeki mahalleyi ve sıradan bir gününü saatleriyle anlat.","Hem mahalle hem günlük program var mı? À ve de kullanımlarını kontrol et.","Fiche 4 · 1–2 • Devoir, pouvoir, vouloir, savoir"],[45,"Une invitation sportive","7A",40,"7.1 · 7.5.1 · 8.1–8.2 · 14.5","Tu veux… ? ve Tu peux… ? ile davet kur. Yer ve saat ekle.","Yeni başladığın spor etkinliğini anlat ve arkadaşını ücretsiz bir derse çağır. Buluşma yerini, tarihi ve saati belirt.","Dersin ücretsiz olduğu ve üç buluşma bilgisi açık mı?","Fiche 4 · 3–5 • Çekim ve mastar"],[35,"À table avec Lina","4",0,"10.1–10.3 · 4.4","Du, de la, de l’ ve des ile alışveriş listesi yap. Bir miktar ifadesi seç.","Lina’ya kısa bir mesaj yaz. Kabaklı kiş veya vejetaryen croque-monsieur seç. Kimin hangi malzemeleri alacağını paylaş.","Seçim ve iki kişinin alışveriş listesi anlaşılıyor mu?","Fiche 21 · 1–3 • Articles partitifs"],[40,"Un week-end à Lyon","3",0,"5.8 · 11.5 · 12.1–12.4 · 13.1","İki hava tahmini yap. Tu peux ve pense à ile öneri ver.","Laure olarak ocak ayında Lyon’a gelecek kız kardeşin Emma’ya e-posta yaz. Hafta sonu havasına göre kıyafet ve aksesuar öner.","Hava tahminiyle önerilerin uyumlu mu? Hitap ve kapanış var mı?","Fiche 21 · 4–5 • Lina’nın mesajındaki artikelleri de kontrol et"],[55,"Retour sur mes textes","",0,"4.1–4.2 · 4.5 · 11.2","Quel, quelle, quels, quelles ile birer soru kur.","İlk altı yazıyı yönergeleriyle karşılaştır. En zorlandığın yazıyı ilk taslağa bakmadan yeniden yaz.","İki sürümü karşılaştır. Üç hatanı ve nedenlerini aşağıya kaydet.","Fiche 35 · 1–5 • Quel ve edatlarla soru kurma"],[30,"Un séjour à la montagne","7B",40,"4.1–4.2 · 7.5.1 · 9.3 · 14.5","Dağ tatili için biri yemek, biri etkinlik hakkında iki geçmiş zaman sorusu hazırla.","Dağda bir sağlıklı yaşam programına katılan arkadaşına e-posta yaz. Deneyimini sor ve onu evine akşam yemeğine davet et.","Yemek, etkinlik ve evde akşam yemeği daveti var mı?","Fiche 35’ten zorlandığın iki soruyu tekrar çöz."],[30,"Carte postale","6",40,"5.1 · 8.1 · 9.3 · 13.6","Dün, bugün ve yarın için birer fiil seç. Hangisi passé composé, présent veya futur proche gerektiriyor?","Tatilden arkadaşına kartpostal yaz. Gezdiğin yerleri, spor etkinliklerini ve sonraki günlerin planını anlat.","Yaptıkların ve planların birbirinden ayrılıyor mu?","Fiche 16 · 1 • Üç zaman tablosu"],[30,"Mon nouveau stage","8",40,"6.3 · 7.1–7.2 · 16.2–16.4","İş saatlerini söyle. Bir iş arkadaşını qui ile tanımla.","Fransız arkadaşına yeni başladığın stajı anlat. Çalışma saatlerini, görevlerini ve iş arkadaşlarını yaz.","Çalışma saatleri, yaptığın işler ve ekip hakkında bilgi var mı?","Fiche 16 · 2–3 • Zaman seçimi"],[30,"Hier, aujourd’hui, demain","",0,"8.1 · 9.3 · 15.1–15.3","Bir olay ile arka planı ayır. Üç zaman tablosunu hatırla.","Kartpostalını düzelt. Ayrı bir pratik olarak tatilden bir anıyı imparfait ve passé composé ile üç cümlede anlat.","Arka plan ve tamamlanmış olay için hangi zamanları kullandın?","Fiche 16 · 4–5 • Cümle kurma ve zaman seçimi"],[25,"Mes erreurs fréquentes","",0,"9.1–9.2 · 13.5–13.6 · 14.7–14.8","Bir tavsiyeyi emir kipine çevir. Tekrar eden isimleri le, la, les, lui veya y ile değiştir.","Lyon ve Lina metinlerini yeniden oku. İki cümleyi daha doğal hâle getir ve sesli oku.","Zamirlerin neyi karşıladığı açık mı?","Her föyden zorlandığın bir soru seçip cevabı kapatarak çöz."],[30,"Deuxième version","",40,"5.3 · 15.5 · 16.3–16.4","İki bağlaç seç. Qui ve que ile birer kısa cümle kur.","7B veya 8’den zor olanı seç. 15 dakikada notlara bakmadan yeniden yaz.","İlk sürümle karşılaştır. Eksik bilgi ve tekrarlanan hataları düzelt.","Föylerde boş kalan soruları tamamla. Zor fiillerden beşini çek."],[50,"Prêt pour le cours","",0,"Hata listendeki üç başlık","En sık yaptığın üç hatanın kuralını notlara bakmadan anlat. Sonra Word’den doğrula.","Dokuz metnin son hâlini sırala. 2, 5, 6, 7A, 7B ve 8’de en az 40 kelimeyi doğrula. Hocana soracağın üç soruyu yaz.","9 metin ve 5 föy hazır mı? Eksik kaldıysa bu süreyi telafiye ayır.","101 fiilden işaretlediklerini son kez hatırla. 25 alıştırmayı say."]];
-const el=id=>document.getElementById(id), key='cem.fr.atelier.20261221';
-let db={}, blocked=false;
-try{db=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{blocked=true}
-const date=j=>j<11?(21+j)+' Ara':(j-10)+' Oca';
-let now=new Date(), i=Math.max(0,Math.min(13,Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(2026,11,21))/86400000)));
-function save(){
-try{if(blocked)throw Error();localStorage.setItem(key,JSON.stringify(db));el('saved').textContent='Bu tarayıcıya kaydedildi'}catch{blocked=true;el('saved').textContent='Kayıt yapılamadı. Metinleri indir.'}
+:root{color-scheme:dark;--accent:#ffab65;--line:#30323c;--muted:#b1b3c1;--bg:#111217;--panel:#1a1c23}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f5ef;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+aside{position:fixed;inset:0 auto 0 0;width:238px;padding:28px 16px;background:#16171d;border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:auto}
+.logo{font:italic 29px Georgia;letter-spacing:-1px;margin:0 10px 32px}.logo b{font:600 22px Georgia;background:var(--accent);color:#281a12;display:inline-block;padding:6px 11px;border-radius:11px;margin-right:9px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--accent)}button,select,.file{border:1px solid var(--line);border-radius:11px;background:#22242d;padding:10px 14px;cursor:pointer}button:hover,.file:hover{background:#33353e}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent)}button:disabled{opacity:.36;cursor:default}button.active,.primary{background:var(--accent);color:#24180e;border-color:var(--accent);font-weight:650}
+nav button{display:flex;width:100%;align-items:center;text-align:left;gap:14px;margin:4px 0;background:none;border:0;color:#d2d3dd;padding:12px}
+nav button.active{background:#38281f;color:var(--accent)}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bottom{margin-top:auto;padding:22px 10px 0}main{margin-left:238px;padding:42px clamp(24px,4vw,68px) 80px;max-width:1350px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3vw,40px);letter-spacing:-1.3px;line-height:1.2;margin:8px 0 10px}h2{font-size:21px;letter-spacing:-.4px;margin:6px 0 10px}h3{font-size:16px}p,small,.muted{color:var(--muted)}small{font-size:13px;display:block}p+p{margin-top:9px}a,.orange{color:var(--accent)}.cap{font-size:11px;letter-spacing:1.6px;font-weight:700;color:var(--accent);text-transform:uppercase}.row{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.box,.metric{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+.grid,.metrics,.dates{display:grid;gap:14px;margin:20px 0;grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(3,1fr)}.metric{padding:16px 20px}.metric b{font-size:24px;font-weight:600;letter-spacing:-.6px}
+.bar{height:5px;background:#363741;border-radius:9px;margin:11px 0 2px;overflow:hidden}.bar i{display:block;background:var(--accent);height:100%}
+.dates{grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}.dates button{padding:8px 2px;font-size:13px}.dates small{color:inherit;opacity:.8;font-size:11px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line);cursor:pointer}.task:last-child{border-bottom:0;padding-bottom:2px}.task input{width:19px;height:19px;flex:none;margin:2px 0;cursor:pointer}.task input:checked+span{color:var(--accent)}.task small{margin-top:4px}.note{background:#2c241f;border-left:3px solid var(--accent);padding:12px 14px;border-radius:0 10px 10px 0;margin:14px 0;color:#f3d8c2;font-size:14px}
+.stack>*+*{margin-top:14px}.pair{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin:18px 0}.card{display:grid;place-items:center;min-height:240px;text-align:center;background:radial-gradient(ellipse at top,#352a23,transparent 74%),var(--panel)}.word{font:italic 34px Georgia;margin:22px 0;overflow-wrap:anywhere}.card button{margin:6px}
+details summary{cursor:pointer;font-weight:600}details[open] summary{margin-bottom:14px}#menu{display:none}.file input{width:1px;opacity:0;position:absolute}.file:focus-within{outline:2px solid var(--accent)}#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#493426;color:white;border-radius:12px;padding:12px 18px;z-index:5}
+@media(max-width:1000px){.pair,.grid{grid-template-columns:1fr}.metric{padding:13px}.metrics{gap:7px}}
+@media(max-width:760px){#menu{display:block;position:sticky;top:0;background:#111217;padding:9px 14px;z-index:2}aside{display:none;z-index:4;box-shadow:0 0 0 100vw #0008}aside.open{display:flex}main{margin:0;padding:15px 14px 60px}.box{padding:16px}.metric{padding:10px}.metric small{font-size:11px}.metric b{font-size:19px}.dates{gap:4px}.dates button{font-size:11px}.dates small{font-size:10px}select{max-width:100%}.row{gap:7px}}
+</style></head><body><div id="menu"><button onclick="sidebar(true)">☰ &nbsp; Menü</button></div><aside id="side"><div class="logo"><b>C</b> Français</div><small style="margin:0 12px 8px">ÇALIŞMA ALANIM</small><nav id="nav"></nav><div class="bottom"><small>Cem · Français</small><small id="status">Bu tarayıcıya kaydedilir</small></div></aside><main id="app"></main><div id="notice" role="status" hidden></div><script>
+const days=[[35,"Portrait de Thomas","1",0,"1.1 · 2.1–2.4 · 3.1–3.3","Kendini tanıttığın üç cümleyi il ile söyle. Être ve avoir çekimlerini hatırla.","Festival sitesi için Thomas Puissat’yı tanıt. Anvers, Belçika doğumlu, 36 yaşında, Marsilya’da yaşıyor. Müzik ve sinema ilgisini çekiyor. Fransızca, İtalyanca ve Japonca konuşuyor.","Adı, doğumu, yaşı, şehri, ilgi alanları ve dilleri var mı?","Fiche 30 · 1–2 • Sıfatlarda tekil ve çoğul"],[55,"Une amitié","5",40,"3.4 · 5.1 · 6.2–6.4 · 7.5","Mon, ma, mes ile üç örnek kur. Bir kişilik sıfatı ve iki sıklık ifadesi seç.","Dostluk Günü için bir internet sitesinde arkadaşını tanıt. Birlikte sıklıkla yaptığınız şeylerden bahset.","Arkadaşını tarif ettin mi? Birlikte yaptığınız en az iki etkinlik var mı?","Fiche 30 · 3–5 • Sıfat uyumu"],[40,"Mon quartier","2",40,"5.2–5.3 · 5.7 · 7.1–7.3","Mahallenden iki yer ve günlük rutininden üç saat seç. Dönüşlü fiilleri sesli çek.","Fransız arkadaşına yeni şehrindeki mahalleyi ve sıradan bir gününü saatleriyle anlat.","Hem mahalle hem günlük program var mı? À ve de kullanımlarını kontrol et.","Fiche 4 · 1–2 • Devoir, pouvoir, vouloir, savoir"],[45,"Une invitation sportive","7A",40,"7.1 · 7.5.1 · 8.1–8.2 · 14.5","Tu veux… ? ve Tu peux… ? ile davet kur. Yer ve saat ekle.","Yeni başladığın spor etkinliğini anlat ve arkadaşını ücretsiz bir derse çağır. Buluşma yerini, tarihi ve saati belirt.","Dersin ücretsiz olduğu ve üç buluşma bilgisi açık mı?","Fiche 4 · 3–5 • Çekim ve mastar"],[35,"À table avec Lina","4",0,"10.1 · 10.2.1–10.2.2 · 10.3","Du, de la, de l’ ve des ile alışveriş listesi yap. Bir miktar ifadesi seç.","Lina’ya kısa bir mesaj yaz. Kabaklı kiş veya vejetaryen croque-monsieur seç. Kimin hangi malzemeleri alacağını paylaş.","Seçim ve iki kişinin alışveriş listesi anlaşılıyor mu?","Fiche 21 · 1–3 • Articles partitifs"],[40,"Un week-end à Lyon","3",0,"5.8 · 11.5 · 12.1–12.4 · 13.1","İki hava tahmini yap. Tu peux ve pense à ile öneri ver.","Laure olarak ocak ayında Lyon’a gelecek kız kardeşin Emma’ya e-posta yaz. Hafta sonu havasına göre kıyafet ve aksesuar öner.","Hava tahminiyle önerilerin uyumlu mu? Hitap ve kapanış var mı?","Fiche 21 · 4–5 • Lina’nın mesajındaki artikelleri de kontrol et"],[55,"Retour sur mes textes","",0,"4.1–4.2 · 4.5 · 11.2","Quel, quelle, quels, quelles ile birer soru kur.","İlk altı yazıyı yönergeleriyle karşılaştır. En zorlandığın yazıyı ilk taslağa bakmadan yeniden yaz.","İki sürümü karşılaştır. Üç hatanı ve nedenlerini aşağıya kaydet.","Fiche 35 · 1–5 • Quel ve edatlarla soru kurma"],[30,"Un séjour à la montagne","7B",40,"4.1–4.2 · 7.5.1 · 9.3 · 14.5","Dağ tatili için biri yemek, biri etkinlik hakkında iki geçmiş zaman sorusu hazırla.","Dağda bir sağlıklı yaşam programına katılan arkadaşına e-posta yaz. Deneyimini sor ve onu evine akşam yemeğine davet et.","Yemek, etkinlik ve evde akşam yemeği daveti var mı?","Fiche 35’ten zorlandığın iki soruyu tekrar çöz."],[30,"Carte postale","6",40,"5.1 · 8.1 · 9.3 · 13.6","Dün, bugün ve yarın için birer fiil seç. Hangisi passé composé, présent veya futur proche gerektiriyor?","Tatilden arkadaşına kartpostal yaz. Gezdiğin yerleri, spor etkinliklerini ve sonraki günlerin planını anlat.","Yaptıkların ve planların birbirinden ayrılıyor mu?","Fiche 16 · 1 • Üç zaman tablosu"],[30,"Mon nouveau stage","8",40,"6.3 · 7.1–7.2 · 16.2–16.4","İş saatlerini söyle. Bir iş arkadaşını qui ile tanımla.","Fransız arkadaşına yeni başladığın stajı anlat. Çalışma saatlerini, görevlerini ve iş arkadaşlarını yaz.","Çalışma saatleri, yaptığın işler ve ekip hakkında bilgi var mı?","Fiche 16 · 2–3 • Zaman seçimi"],[30,"Hier, aujourd’hui, demain","",0,"8.1 · 9.3 · 15.1–15.3","Bir olay ile arka planı ayır. Üç zaman tablosunu hatırla.","Kartpostalını düzelt. Ayrı bir pratik olarak tatilden bir anıyı imparfait ve passé composé ile üç cümlede anlat.","Arka plan ve tamamlanmış olay için hangi zamanları kullandın?","Fiche 16 · 4–5 • Cümle kurma ve zaman seçimi"],[25,"Mes erreurs fréquentes","",0,"9.1–9.2 · 13.5–13.6 · 14.7–14.8","Bir tavsiyeyi emir kipine çevir. Tekrar eden isimleri le, la, les, lui veya y ile değiştir.","Lyon ve Lina metinlerini yeniden oku. İki cümleyi daha doğal hâle getir ve sesli oku.","Zamirlerin neyi karşıladığı açık mı?","Her föyden zorlandığın bir soru seçip cevabı kapatarak çöz."],[30,"Deuxième version","",40,"5.3 · 15.5 · 16.3–16.4","İki bağlaç seç. Qui ve que ile birer kısa cümle kur.","7B veya 8’den zor olanı seç. 15 dakikada notlara bakmadan yeniden yaz.","İlk sürümle karşılaştır. Eksik bilgi ve tekrarlanan hataları düzelt.","Föylerde boş kalan soruları tamamla. Zor fiillerden beşini çek."],[50,"Prêt pour le cours","",0,"4.1 · 9.2.1 · 15.3","En sık yaptığın üç hatanın kuralını notlara bakmadan anlat. Sonra Word’den doğrula.","Dokuz metnin son hâlini sırala. 2, 5, 6, 7A, 7B ve 8’de en az 40 kelimeyi doğrula. Hocana soracağın üç soruyu yaz.","9 metin ve 5 föy hazır mı? Eksik kaldıysa bu süreyi telafiye ayır.","101 fiilden işaretlediklerini son kez hatırla. 25 alıştırmayı say."]],topics=[["Découverte","Alfabe ve sayılar"],["Kimlik","Ad, ülke ve dil","Milliyet ve meslek","Kişisel bilgi sorma"],["Şehir","Mahalle ve konum","Konaklama","Yol ve ulaşım"],["İnsanlar","İlgi alanları","Birini tanıtma","Aile"],["Günlük hayat","Saat ve rutin","Davet ve randevu","Günün akışı"],["Geçmiş","Özel günler","Haber verme","Hayat hikâyesi"],["Seyahat","Hava ve mevsimler","Yer ve gezi","Tatil planları"],["Tercihler","Yiyecek ve miktar","Kıyafet ve renk","Nesneleri tanımlama"],["Alışveriş ve anılar","Alışveriş ve en","Restoranda sipariş","Anılar ve imparfait"],["Yaşam alanı","Geçmiş ve bugün","Ev ve kira","Kurallar ve zorunluluk"]],refs=[["1.2 · 2.4"],["1.1 · 3.1","2.1–2.2 · 6.3","2.3 · 4.1"],["5.2 · 5.7","4.1 · 5.2","5.4 · 5.6"],["5.1 · 7.4","6.2–6.4","3.4 · 6.1"],["7.1–7.3","7.5.1 · 8.2","7.4–7.5 · 9.2.1"],["3.6 · 7.1","9.2.1 · 9.3","13.3 · 16.2"],["5.8 · 3.6","5.2 · 13.6","8.1 · 13.1–13.2"],["10.1 · 10.2.1–10.2.2","11.1 · 12.1–12.4","11.3 · 11.1.3"],["10.2.2 · 10.3","10.1–10.2 · 11.5.1","15.1–15.3"],["15.2–15.3 · 16.2","5.2 · 16.3","9.1 · 14.4"]],cards=[[["to spell","épeler"],["first name","un prénom"],["last name","un nom de famille"],["a digit","un chiffre"],["to count","compter"]],[["to live in","habiter à"],["to be born in","être né à"],["a foreign language","une langue étrangère"],["to introduce yourself","se présenter"],["an occupation","un métier"]],[["on the corner of","au coin de"],["to turn left","tourner à gauche"],["next to","à côté de"],["to cross the street","traverser la rue"],["a neighbourhood","un quartier"]],[["to ride a bike","faire du vélo"],["to look tired","avoir l’air fatigué"],["to get along with","s’entendre avec"],["to go out with friends","sortir avec des amis"],["an only child","un enfant unique"]],[["to wake up","se réveiller"],["to set a meeting","fixer un rendez-vous"],["usually","d’habitude"],["to get dressed","s’habiller"],["to be late","être en retard"]],[["to celebrate","fêter"],["to announce","annoncer"],["to earn a degree","obtenir un diplôme"],["last week","la semaine dernière"],["two years ago","il y a deux ans"]],[["it’s cool outside","il fait frais"],["a stay","un séjour"],["to go on holiday","partir en vacances"],["to pack a suitcase","faire sa valise"],["it will rain","il pleuvra"]],[["a slice of bread","une tranche de pain"],["to try on a jacket","essayer une veste"],["made of leather","en cuir"],["a bottle of water","une bouteille d’eau"],["to wear a coat","porter un manteau"]],[["to go grocery shopping","faire les courses"],["the bill","l’addition"],["to remember","se souvenir de"],["to order a dish","commander un plat"],["I’d like some","j’en voudrais"]],[["to move house","déménager"],["rent","le loyer"],["one must","il faut"],["to rent a flat","louer un appartement"],["it is forbidden to","il est interdit de"]]],fiche=["11.1.3 · 6.3.2","8.2 · 8.2.1 · 14.4","10.2.1 · 10.2.2 · 4.4","4.1 · 4.2","4.7 · 8.1 · 9.2.1 · 9.3"];
+const $=id=>document.getElementById(id),key='cem.fr.suivi.v2',legacy='cem.fr.atelier.20261221',today=new Date(),ms=86400000,dayNum=Math.floor((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(2026,11,21))/ms),stamp=n=>new Date(Date.UTC(2026,11,21+n)).toISOString().slice(0,10),date=n=>new Date(stamp(n)).toLocaleDateString('tr-TR',{day:'numeric',month:'short',timeZone:'UTC'});
+const names=[dayNum>=14?'Bu hafta':'Günlük plan','Yazılar ve föyler','Cahier d’activités','Haftalık tekrar','Daily vocabulary','Ayarlar'];
+const paths=['M3 9L12 2L21 9V21H15V14H9V21H3Z','M5 3H19V21H5ZM9 8H15M9 12H15M9 16H12','M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21','M4 5H20V21H4ZM8 3V7M16 3V7M4 10H20M9 15L11 17L16 13','M6 4H22V17H6ZM2 8V21H17M10 13L13 7L16 13M11 11H15','M3 6H9M13 6H21M3 18H13M17 18H21M9 4H13V8H9ZM13 16H17V20H13Z'];
+let db={},blocked=false,timer,screen=0,day=Math.max(0,Math.min(13,dayNum)),start=14,week=Math.max(0,Math.floor((dayNum-start)/7)),deck=((dayNum%10)+10)%10,idx=0,flip=false;
+const school=Array.from({length:18},(_,i)=>i<4?i:i+4),wk=Math.min(21,week);
+let selected=school.findIndex(x=>x>=wk);if(selected<0)selected=17;
+function toast(msg){$('notice').textContent=msg;$('notice').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,3500)}
+try{const raw=localStorage.getItem(key);if(raw)db=JSON.parse(raw);else{const old=JSON.parse(localStorage.getItem(legacy)||'{}');days.forEach((_,j)=>{for(let k=0;k<5;k++)if(old[j]?.tasks?.[k])db['d'+j+'_'+k]=true});for(let k=0;k<3;k++)if(old['sent'+k])db['s'+k]=true}}catch{blocked=true;$('status').textContent='Kayıt açılamadı. JSON yedeği al.'}
+function save(){try{if(blocked)throw Error();localStorage.setItem(key,JSON.stringify(db));$('status').textContent='Kaydedildi · Bu tarayıcı'}catch{toast('Kaydedilemedi. Ayarlardan JSON indir.');$('status').textContent='Kayıt başarısız'}}
+function mark(id,v){if(v)db[id]=true;else delete db[id];save();let y=scrollY;render();let input=$(id);if(input)input.focus({preventScroll:true});window.scrollTo(0,y)}
+const seq=n=>Array.from({length:n},(_,i)=>i),sum=(s,n)=>seq(n).filter(j=>db[s+j]).length,
+task=(id,title,detail='')=>'<label class="task"><input type="checkbox" id="'+id+'" '+(db[id]?'checked':'')+' onchange="mark(this.id,this.checked)"><span>'+title+(detail?'<small>'+detail+'</small>':'')+'</span></label>',
+bar=(n,m)=>'<div class="bar"><i style="width:'+100*n/m+'%"></i></div>',
+metric=(label,n,m)=>'<div class="metric"><small>'+label+'</small><b>'+n+' / '+m+'</b>'+bar(n,m)+'</div>',
+top=(tag,title,sub)=>'<div class="cap">'+tag+'</div><h1>'+title+'</h1><p>'+sub+'</p>',
+btn=(title,action,active=false)=>'<button class="'+(active?'active':'')+'" onclick="'+action+'">'+title+'</button>',
+note=(r,t='')=>'<div class="note"><b>Önce ders notları · '+r+'</b>'+(t?'<br>'+t:'')+'</div>',
+done=j=>sum('d'+j+'_',5),written=()=>days.filter((d,j)=>d[2]&&db['d'+j+'_3']).length,
+report=()=>'<section class="box"><h3>Hocama haber verdim</h3><small>Dosyayı güncelledikten ve mesajı kendin gönderdikten sonra işaretle.</small>'+['24 Aralık · Yazı 1–4','28 Aralık · Yazı 5–7','1 Ocak · Yazı 8–9'].map((t,i)=>task('s'+i,t)).join('')+'</section>';
+const fids=[0,0,1,1,2,2,3,3,4,4,4],fn=['30','4','21','35','16'],prep=j=>fiche[fids[j]]||'11.1.3 · 8.2 · 10.2.1 · 4.2 · 9.2.1';
+function daily(){
+if(dayNum>=14&&dayNum<42)return weekly(wk);
+if(dayNum>=42&&dayNum<70)return top('Şubat · Sınav dönemi','Bu haftanın dersi','Şubatta yalnızca özel ders var. Cahier hedefi 1 Mart’ta devam ediyor.')+'<div class="box" style="margin-top:20px">'+task('w'+week+'_0','Bu haftanın özel dersine katıldım',date(14+7*week)+' – '+date(20+7*week))+'</div>';
+if(dayNum>=70)return weekly(week);
+return dailyDetails()}
+function dailyDetails(){
+const [mins,title,id,min,r,review,prompt,check,ex]=days[day],s='d'+day+'_',number=days.slice(0,day+1).filter(d=>d[2]).length;
+return top('21 Aralık 2026 — 3 Ocak 2027','Günlük plan','Tarihi seç. Önce numaralı konuları gözden geçir, ardından tamamladığın işleri işaretle.')+
+'<div class="metrics">'+metric('Drive’da yazılan',written(),9)+metric('Tamamlanan gün',days.filter((d,i)=>done(i)===5).length,14)+metric('Hocaya bildirim',sum('s',3),3)+'</div>'+
+'<div class="dates">'+days.map((d,i)=>btn(date(i)+'<small>'+(done(i)===5?'✓ Bitti':done(i)+'/5')+'</small>','day='+i+';render()',day===i)).join('')+'</div>'+
+'<div class="row"><h2>'+date(day)+' · '+title+'</h2><span class="orange">'+mins+' dk · '+done(day)+'/5 adım</span></div><div class="pair"><div class="stack"><section class="box"><div class="cap">01 / Fiiller</div>'+
+task(s+'1',day<12?'101 verbes · Sayfa '+(day<6?28:29)+', '+(day%6+1)+'. satır':'Zorlandığın fiilleri tekrar et','Önce §4.7 ve §7.4. Fiillerin İngilizcesini hatırla ve ikisini cümlede kullan.')+'</section>'+
+'<section class="box"><div class="cap">02 / Alıştırma</div>'+note(prep(day),day>=11?'Sırasıyla Fiche 30, 4, 21, 35 ve 16 için.':'Föyü açmadan önce bu başlıklara bak.')+task(s+'2',ex,'Çözümü kendi PDF’inde veya defterinde yap.')+'</section></div>'+
+'<section class="box"><div class="cap">03 / '+(id?'Yazı '+number+' · Görsel '+id+(min?' · En az 40 kelime':''):'Düzeltme')+'</div>'+note(r,review)+task(s+'0','İlgili konuları tekrar ettim')+'<p style="margin-top:14px">'+prompt+'</p>'+task(s+'3',id?'Google Drive’daki dosyama yazdım':'Tekrarı tamamladım')+task(s+'4','Kontrol ettim',check)+'</section></div>'+report()}
+function homework(){
+return top('Ödev takibi','Yazılar ve föyler','Yazılar Google Drive’da kalır. Buradaki işaretler günlük planla ortaktır. Tarihe tıklayarak görev ayrıntılarını aç.')+
+'<div style="margin-top:12px">'+btn('14 günlük takvimi aç','go(6)')+'</div><div class="pair"><div class="stack"><section class="box"><h2>Yazılar · '+written()+'/9</h2>'+days.map((d,i)=>!d[2]?'':'<div style="margin-top:16px">'+btn(date(i),'openDay('+i+')')+' <b>'+d[1]+'</b><small class="orange">Önce §'+d[4]+'</small>'+task('d'+i+'_3','Drive’a yazdım · Görsel '+d[2])+'</div>').join('')+'</section></div><div class="stack">'+report()+'<section class="box"><h2>5 föy · 25 alıştırma</h2>'+fn.map((n,f)=>'<div style="margin-top:16px"><b>Fiche '+n+'</b><small class="orange">Önce §'+fiche[f]+'</small>'+days.map((d,i)=>fids[i]===f&&i!==7?task('d'+i+'_2',date(i)+' · '+d[8].split(' · ')[1]):'').join('')+'</div>').join('')+'</section></div></div>'}
+function openDay(j){day=j;go(6)}
+const halfDone=h=>sum('h'+h+'_',2)===2,period=w=>date(14+7*w)+' – '+date(20+7*w);
+function part(h){
+const j=1+Math.floor(h/2),b=h%2,t=topics[j],r=refs[j];
+return '<section class="box"><div class="cap">'+period(school[h])+' · '+(b?'İkinci':'İlk')+' yarı</div><h2>Dossier '+j+' · '+t[0]+'</h2>'+[b,1+b].map((l,k)=>task('h'+h+'_'+k,'Leçon '+(l+1)+' · '+t[l+1], 'Önce §'+r[l]+' → '+(l===1?(b?'Alıştırmaların kalan yarısını çöz.':'Alıştırmaların ilk yarısını çöz.'):'Bu dersin alıştırmalarını çöz.'))).join('')+'</section>'}
+function book(){
+let j=Math.floor(selected/2)+1;
+return top('Alter Ego + 1 · A1','Cahier d’activités','Her hafta yarım dossier. İlk hafta Leçon 1 ve Leçon 2’nin ilk yarısı, ikinci hafta kalan yarı ve Leçon 3. Tek sayıda alıştırma varsa fazladan birini ikinci haftaya bırak.')+
+'<div class="metrics">'+metric('Biten dossier',seq(9).filter(k=>halfDone(2*k)&&halfDone(2*k+1)).length,9)+metric('Yarım dossier',seq(18).filter(halfDone).length,18)+metric('Alıştırma grubu',seq(18).reduce((v,k)=>v+sum('h'+k+'_',2),0),36)+'</div>'+
+'<div class="box"><h3>Dossier seç</h3><small>Her paneldeki dört adım iki haftayı kapsar. Şubat ayı CFA için boş bırakıldı.</small><div class="grid">'+topics.slice(1).map((t,k)=>btn('<div class="row"><b>D'+(k+1)+' · '+t[0]+'</b><span>'+(sum('h'+k*2+'_',2)+sum('h'+(k*2+1)+'_',2))+'/4</span></div>','selected='+(2*k)+';render();document.getElementById(&quot;halves&quot;).scrollIntoView({block:&quot;nearest&quot;})',j===k+1)).join('')+'</div><small>Başlangıç · Dossier 0 isteğe bağlı. Alfabe ve sayılar için §1.2 ve §2.4.</small></div>'+
+'<div class="grid" id="halves">'+part(2*j-2)+part(2*j-1)+'</div><small>§ numaraları Fransızca Ders Notları’ndaki ilgili konuları gösterir. Türkçe başlıklar tekrar önerisidir. <a href="https://alteregoplus.hachettefle.fr/alter-ego-%2B-1_cahier-d-activites_fr.html" target="_blank" rel="noopener">Hachette ses kayıtları ↗</a></small>'}
+let weekView=wk;
+function weekly(w){
+const h=school.indexOf(w),s='w'+w+'_';
+return top('4 Ocak 2027 itibarıyla','Haftalık tekrar','Bir özel ders ve bir bireysel çalışma günü. Yarım dossier uzun sürerse kaldığın yerden devam et.')+
+'<div class="row" style="margin:18px 0"><select aria-label="Hafta" onchange="weekView=Number(this.value);go(3)">'+seq(Math.max(22,w+1)).map(i=>'<option value="'+i+'" '+(w===i?'selected':'')+'>'+period(i)+(i>=4&&i<8?' · CFA':'')+'</option>').join('')+'</select>'+btn('Tüm dossier’ler','go(2)')+'</div>'+
+'<div class="stack"><section class="box"><div class="cap">1. gün · Özel ders</div>'+task(s+0,'Derse katıldım')+'</section>'+
+(w>=4&&w<8?'<div class="box">Şubatta sadece özel ders. 1 Mart’ta Dossier 3 ile devam.</div>':'<section class="box"><div class="cap">2. gün · Bireysel çalışma</div>'+task(s+1,'Bu haftanın konusunu tekrar ettim','20 dk · Yeni ders notlarına bak, sonra notsuz üç örnek kur. A2 başlamadıysa hocanın düzeltmelerini kullan.')+task(s+2,'Kısa uygulamayı tamamladım','Önce §5.3. Yeni konuyu bağlaçlarla üç cümlede kullan. Google Drive’a yaz.')+'</section>'+(h>=0?part(h):'<p>Cahier ekranından eksiklerini seç.</p>')+
+'<section class="box"><h3>İsteğe bağlı · Günde 10 dakika</h3><small>Günlük (§7.2–7.3), video, podcast veya kelime kartlarından birini seç.</small><div class="dates">'+seq(7).map(i=>btn(date(14+w*7+i)+(db[s+(i+3)]?' ✓':''),'toggleDay('+w+','+(i+3)+')',!!db[s+(i+3)])).join('')+'</div></section>')+'</div>'}
+function toggleDay(w,i){let id='w'+w+'_'+i;mark(id,!db[id])}
+function vocab(){
+let c=cards[deck][idx],key='v'+deck+'_',n=sum(key,5);
+return top('English → French','Daily vocabulary','Choose a topic. Say the French expression aloud, reveal the answer and use it in a sentence.')+
+'<div class="metrics">'+metric('Selected deck',n,5)+metric('Known cards',seq(10).reduce((v,k)=>v+sum('v'+k+'_',5),0),50)+metric('Complete decks',seq(10).filter(i=>sum('v'+i+'_',5)===5).length,10)+'</div>'+
+'<div class="row"><select aria-label="Topic" onchange="deck=Number(this.value);idx=0;flip=false;render()">'+['Basics','Identity','In town','People','Daily routine','Life events','Travel','Food & clothes','Shopping & dining','Housing'].map((x,i)=>'<option value="'+i+'" '+(deck===i?'selected':'')+'>D'+i+' · '+x+'</option>').join('')+'</select><small>Review first · §'+refs[deck].join(' / ')+'</small></div>'+
+'<div class="box card" style="margin-top:18px"><div><div class="cap">Card '+(idx+1)+' of 5 · English</div><div class="word">'+c[0]+'</div>'+(flip?'<h2 class="orange" lang="fr">'+c[1]+'</h2>':'')+btn(flip?'Hide answer':'Show answer','flip=!flip;render()',!flip)+'</div></div>'+
+'<div class="row" style="margin-top:14px">'+btn('← Previous','idx=(idx+4)%5;flip=false;render()')+task(key+idx,'I know this')+btn('Next →','idx=(idx+1)%5;flip=false;render()')+'</div><p>Daily topic changes automatically. Your checkmarks stay saved for each topic.</p>'}
+function settings(){return top('Veri yönetimi','Ayarlar','İlerleme bu cihazın tarayıcısında saklanır. Cihaz değiştirirken JSON yedeğini kullan.')+
+'<div class="stack" style="margin-top:20px"><div class="box stack"><h2>İlerlemeyi yedekle</h2><p>Ödevler, bildirimler, dossier’ler, haftalar ve öğrenilen kartlar kaydedilir. Google Drive’daki yazıların ve eski taslakların bu dosyaya girmez.</p><div class="row">'+btn('JSON indir','backup()',true)+'<label class="file">JSON geri yükle<input type="file" accept=".json,application/json" onchange="restore(this)"></label></div></div><div class="box stack"><h2>Google Drive bağlantısı</h2><p>Ödev belgenin bağlantısını bir kez yapıştır. Yazılar ekranından açabilirsin. Bağlantı yalnızca bu tarayıcıda kalır, yedeğe eklenmez.</p><input type="url" id="url" placeholder="https://docs.google.com/…" style="width:100%;padding:12px;background:#101116;border:1px solid #565766;border-radius:8px">'+btn('Bağlantıyı kaydet','saveUrl()')+'</div></div>'}
+function valid(u){try{let t=new URL(u);return t.protocol==='https:'&&['docs.google.com','drive.google.com'].includes(t.hostname)}catch{return false}}
+function saveUrl(){let u=$('url').value.trim();if(u&&!valid(u))return toast('Google Docs veya Drive bağlantısı gerekli.');try{localStorage.setItem(key+'.url',u);toast('Bağlantı güncellendi.')}catch{toast('Kaydedilemedi.')}}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'cem-fr-2',savedAt:new Date().toISOString(),progress:db},null,2)],{type:'application/json'}));a.download='Francais-'+stamp(dayNum)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+async function restore(input){const file=input.files[0];if(!file)return;try{if(file.size>200000)throw Error();let x=JSON.parse(await file.text());if(x.format!=='cem-fr-2'||!x.progress||typeof x.progress!=='object'||Array.isArray(x.progress)||!Object.entries(x.progress).every(([k,v])=>/^(?:[dhwv][0-9]{1,4}_[0-9]|s[012])$/.test(k)&&typeof v==='boolean'))throw Error();if(confirm('Mevcut işaretler bu yedekteki ilerlemeyle değiştirilsin mi?')){localStorage.setItem(key,JSON.stringify(x.progress));db=x.progress;blocked=false;render();toast('Yedek geri yüklendi.')}}catch{toast('Yedek yüklenemedi. Dosyayı ve depolama iznini kontrol et.')}input.value=''}
+function sidebar(on){$('side').classList.toggle('open',on)}
+function go(i){screen=i;sidebar(false);render();window.scrollTo(0,0)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')sidebar(false)});
+$('app').addEventListener('click',()=>sidebar(false));
+function render(){
+$('nav').innerHTML=names.map((n,i)=>btn('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[i]+'"/></svg>'+n,'go('+i+')',(screen===6?1:screen)===i)).join('');
+$('app').innerHTML=[daily,homework,book,()=>weekly(weekView),vocab,settings,dailyDetails][screen]();
+let url='';try{url=localStorage.getItem(key+'.url')||''}catch{}
+if(screen===5)$('url').value=url;
+if([0,1,6].includes(screen)&&(screen!==0||dayNum<14)){const a=document.createElement('a');a.href=valid(url)?url:'https://drive.google.com/';a.textContent=valid(url)?'Ödev dosyamı aç ↗':'Google Drive’ı aç ↗';a.target='_blank';a.rel='noopener';$('app').querySelector('p').after(a)}
 }
-function update(){
-let n=0,w=0;
-plan.forEach((d,j)=>{
-const a=db[j]?.tasks||[],k=a.filter(Boolean).length;
-n+=k;if(d[2]&&a[3])w++;
-let b=el('dates').children[j]; b.className=k===5?'done':'';b.setAttribute('aria-current',String(i===j));b.textContent=date(j)+(k===5?' ✓':'');b.title=d[1]+' · '+k+'/5';
-});
-el('stats').textContent=w+'/9 yazı · '+n+'/70 adım';el('meter').value=n;
-const num=el('draft').value.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu)?.length||0,min=plan[i][3];
-el('count').textContent=num+' kelime'+(min?(num>=min?' ✓':' · en az '+min):'');
-}
-function show(j){
-i=j;const [mins,title,id,min,refs,review,prompt,check,exercise]=plan[i];
-const entry=db[i]??={tasks:[],draft:'',errors:''};
-el('day').textContent=date(i)+' · '+mins+' dk';el('subject').textContent=title;
-el('format').textContent=id?'Görsel '+id+' · Production écrite':'Tekrar ve düzeltme';
-el('prompt').textContent=prompt;el('check').textContent=check;
-el('saved').textContent=blocked?'Kayıt kapalı. Yazılarını indir.':'';
-for(const field of ['draft','errors']){
-const box=el(field);box.value=entry[field];box.oninput=()=>{entry[field]=box.value;save();update()}
-}
-el('steps').replaceChildren();
-const verb=i<12?'101 verbes · s. '+(i<6?28:29)+' / '+(i%6+1)+'. satır':'İşaretlediğin fiilleri notsuz hatırla.';
-['Word · '+refs+' — '+review,verb,exercise,id?'Metni Word dosyanda yaz ve kaydet.':'Günün tekrarını tamamla.','Yönergeyi, fiilleri ve uyumu kontrol et. Hataları kaydet.'].forEach((task,k)=>{
-const label=document.createElement('label'),box=document.createElement('input'),span=document.createElement('span');
-box.type='checkbox';box.checked=!!entry.tasks[k];box.onchange=()=>{entry.tasks[k]=box.checked;save();update()};span.textContent=task;label.append(box,span);el('steps').append(label)
-});update()
-}
-plan.forEach((d,j)=>{const b=document.createElement('button');b.onclick=()=>show(j);el('dates').append(b)});
-const topics=[["Découverte","Alfabe ve sayılar","épeler|harf harf söylemek","un prénom|ad","un chiffre|rakam"],["Kimlik","Ad, ülke ve dil","Milliyet ve meslek","Kişisel bilgi sorma","habiter|ikamet etmek","être né à|… şehrinde doğmuş olmak","une langue étrangère|yabancı dil"],["Şehir","Mahalle ve konum","Konaklama","Yol ve ulaşım","au coin de|köşesinde","tourner à gauche|sola dönmek","à côté de|yanında"],["İnsanlar","İlgi alanları","Birini tanıtma","Aile","faire du vélo|bisiklete binmek","avoir l’air|görünmek","s’entendre avec|biriyle iyi anlaşmak"],["Günlük hayat","Saat ve rutin","Davet ve randevu","Günün akışı","se réveiller|uyanmak","fixer un rendez-vous|randevu ayarlamak","d’habitude|genellikle"],["Geçmiş","Özel günler","Haber verme","Hayat hikâyesi","fêter|kutlamak","annoncer|duyurmak","obtenir un diplôme|diploma almak"],["Seyahat","Hava ve mevsimler","Yer ve gezi","Tatil planları","il fait frais|hava serin","un séjour|konaklama süresi","partir en vacances|tatile çıkmak"],["Tercihler","Yiyecek ve miktar","Kıyafet ve renk","Nesneleri tanımlama","une tranche de|bir dilim","essayer une veste|ceket denemek","en cuir|deriden yapılmış"],["Alışveriş ve anılar","Alışveriş ve en","Restoranda sipariş","Anılar ve imparfait","faire les courses|market alışverişi yapmak","l’addition|hesap","se souvenir de|hatırlamak"],["Yaşam alanı","Geçmiş ve bugün","Ev ve kira","Kurallar ve zorunluluk","déménager|taşınmak","le loyer|kira bedeli","il faut|gerekiyor"]];
-let card=0;
-function drawCard(){
-const values=topics[+el('dossier').value].slice(-3)[card].split('|');
-el('cardno').textContent='VOCABULAIRE · '+(card+1)+' / 3';el('front').textContent=values[1];el('back').textContent=values[0];el('back').hidden=true;el('flip').textContent='Cevabı göster'
-}
-function topic(){
-const j=+el('dossier').value;card=0;
-el('lessons').replaceChildren();topics[j].slice(1,-3).forEach((v,k)=>{const p=document.createElement('p');p.textContent=(j?'Leçon '+(k+1)+' · ':'')+v;el('lessons').append(p)});
-el('memo').value=db['note'+j]||'';el('msg').textContent='';el('memo').oninput=()=>{db['note'+j]=el('memo').value;save();el('msg').textContent=el('saved').textContent};drawCard()
-}
-topics.forEach((d,j)=>el('dossier').add(new Option('Dossier '+j+' · '+d[0],j)));
-el('dossier').value='8';el('dossier').onchange=topic;topic();
-el('flip').onclick=()=>{el('back').hidden=!el('back').hidden;el('flip').textContent=el('back').hidden?'Cevabı göster':'Gizle'};
-el('next').onclick=()=>{card=(card+1)%3;drawCard()};
-function switchView(off){el('work').hidden=off;el('review').hidden=!off;el('switchPlan').textContent=off?'← Yazma ödevleri':'Cahier ve kartlar →'}
-el('switchPlan').onclick=()=>switchView(!el('work').hidden);
-switchView(now>=new Date(2027,0,4));
-document.querySelectorAll('#reports input').forEach((b,k)=>{b.checked=!!db['sent'+k];b.onchange=()=>{db['sent'+k]=b.checked;save()}});
-el('download').onclick=()=>{
-const data=plan.map((d,j)=>[date(j),d[1],d[2]?'Görsel '+d[2]:'Tekrar',db[j]?.draft||'','Notlar',db[j]?.errors||''].join('\n')).join('\n\n');
-const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download='Atelier-francais.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
-};show(i)
-})();
+render();
 </script></body></html>
