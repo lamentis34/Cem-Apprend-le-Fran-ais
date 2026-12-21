@@ -16,7 +16,98 @@
 </style>
 </head>
 <body>
-<div id="root"></div>
+<section id="atelier" lang="tr">
+<style>
+#atelier{max-width:1000px;margin:auto;padding:22px 16px;color:#edf1ff;font:16px/1.48 Calibri,system-ui,sans-serif}
+#atelier [hidden]{display:none}
+#atelier button,#atelier textarea{font:inherit;color:inherit;background:#192133;border:1px solid #374564;border-radius:10px;padding:8px 12px}
+#atelier button{cursor:pointer}
+#atelier button:hover,#atelier button[aria-current=true]{background:#30477d;border-color:#92adff}
+#atelier .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+#atelier h1,#atelier h2{font:italic 34px Georgia,serif;margin:8px 0}
+#atelier h2{font-size:27px}
+#atelier small,#atelier .hint{color:#b6c3dd;font-size:14px}
+#atelier strong{color:#98e3c9}
+#atelier progress{width:100%;height:8px;accent-color:#87dfbd}
+#atelier nav{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:18px 0}
+#atelier nav button{font-size:14px;padding:8px 0}
+#atelier nav button.done{color:#98e3c9;border-color:#57a98f}
+#atelier article{display:grid;grid-template-columns:1fr 1.14fr;gap:18px}
+#atelier .sheet{background:#171e2e;border:1px solid #2d3953;border-radius:16px;padding:18px;min-width:0}
+#atelier label{display:flex;gap:9px;align-items:flex-start;margin:14px 0;cursor:pointer}
+#atelier input{width:18px;height:18px;flex:none;margin:3px 0}
+#atelier input:checked+span{color:#98e3c9}
+#atelier textarea{width:100%;resize:vertical;background:#10141f;line-height:1.6;margin-top:8px}
+#atelier p{margin:8px 0}
+@media(max-width:700px){#atelier article{grid-template-columns:1fr}#atelier nav button{font-size:12px}#atelier .sheet{padding:13px}#atelier{padding:14px 10px}}
+</style>
+<div class="row"><strong>FRANÇAIS &nbsp; / &nbsp; ALTER EGO 1</strong><button id="switchPlan">Kitap planına geç →</button></div>
+<div id="work">
+<h1>Atelier d’écriture</h1>
+<div class="row"><small>21 Aralık 2026 – 3 Ocak 2027 · 14 gün</small><b id="stats"></b></div>
+<progress id="meter" max="70" aria-label="Tamamlanan adımlar"></progress>
+<nav aria-label="Çalışma günleri" id="dates"></nav>
+<article>
+<div class="sheet"><strong id="day"></strong><h2 id="subject"></h2><div id="steps"></div>
+<small>Fiiller için PDF’nin 28–29. sayfalarında soldan sağa ilerle. Türkçesini hatırla, zorları işaretle ve ikisini cümlede kullan.</small></div>
+<div class="sheet">
+<div class="row"><strong id="format"></strong><small id="count"></small></div>
+<p id="prompt"></p>
+<textarea id="draft" rows="8" lang="fr" aria-label="Fransızca metin" placeholder="Écris ici…" spellcheck="true"></textarea>
+<small id="check"></small>
+<textarea id="errors" rows="3" aria-label="Hata defteri" placeholder="Hata → doğrusu → nedeni veya hocama sorum"></textarea>
+<div class="row"><small id="saved" role="status"></small><button id="download">Tümünü indir (.txt)</button></div>
+</div></article>
+<p class="hint">İşaretler ve yazılar yalnızca bu tarayıcıda tutulur. Kitap planının yedeği bu bölümü kapsamaz. Düzenli olarak indir.</p>
+</div></section>
+<div id="root" hidden></div>
+<script>
+(()=>{
+const plan=[[35,"Portrait de Thomas","1",0,"1.1 · 2.1–2.4 · 3.1–3.3","Kendini tanıttığın üç cümleyi il ile söyle. Être ve avoir çekimlerini hatırla.","Festival sitesi için Thomas Puissat’yı tanıt. Anvers, Belçika doğumlu, 36 yaşında, Marsilya’da yaşıyor. Müzik ve sinema ilgisini çekiyor. Fransızca, İtalyanca ve Japonca konuşuyor.","Adı, doğumu, yaşı, şehri, ilgi alanları ve dilleri var mı?","Fiche 30 · 1–2 • Sıfatlarda tekil ve çoğul"],[55,"Une amitié","5",40,"3.4 · 5.1 · 6.2–6.4 · 7.5","Mon, ma, mes ile üç örnek kur. Bir kişilik sıfatı ve iki sıklık ifadesi seç.","Dostluk Günü için bir internet sitesinde arkadaşını tanıt. Birlikte sıklıkla yaptığınız şeylerden bahset.","Arkadaşını tarif ettin mi? Birlikte yaptığınız en az iki etkinlik var mı?","Fiche 30 · 3–5 • Sıfat uyumu"],[40,"Mon quartier","2",40,"5.2–5.3 · 5.7 · 7.1–7.3","Mahallenden iki yer ve günlük rutininden üç saat seç. Dönüşlü fiilleri sesli çek.","Fransız arkadaşına yeni şehrindeki mahalleyi ve sıradan bir gününü saatleriyle anlat.","Hem mahalle hem günlük program var mı? À ve de kullanımlarını kontrol et.","Fiche 4 · 1–2 • Devoir, pouvoir, vouloir, savoir"],[45,"Une invitation sportive","7A",40,"7.1 · 7.5.1 · 8.1–8.2 · 14.5","Tu veux… ? ve Tu peux… ? ile davet kur. Yer ve saat ekle.","Yeni başladığın spor etkinliğini anlat ve arkadaşını ücretsiz bir derse çağır. Buluşma yerini, tarihi ve saati belirt.","Dersin ücretsiz olduğu ve üç buluşma bilgisi açık mı?","Fiche 4 · 3–5 • Çekim ve mastar"],[35,"À table avec Lina","4",0,"10.1–10.3 · 4.4","Du, de la, de l’ ve des ile alışveriş listesi yap. Bir miktar ifadesi seç.","Lina’ya kısa bir mesaj yaz. Kabaklı kiş veya vejetaryen croque-monsieur seç. Kimin hangi malzemeleri alacağını paylaş.","Seçim ve iki kişinin alışveriş listesi anlaşılıyor mu?","Fiche 21 · 1–3 • Articles partitifs"],[40,"Un week-end à Lyon","3",0,"5.8 · 11.5 · 12.1–12.4 · 13.1","İki hava tahmini yap. Tu peux ve pense à ile öneri ver.","Laure olarak ocak ayında Lyon’a gelecek kız kardeşin Emma’ya e-posta yaz. Hafta sonu havasına göre kıyafet ve aksesuar öner.","Hava tahminiyle önerilerin uyumlu mu? Hitap ve kapanış var mı?","Fiche 21 · 4–5 • Lina’nın mesajındaki artikelleri de kontrol et"],[55,"Retour sur mes textes","",0,"4.1–4.2 · 4.5 · 11.2","Quel, quelle, quels, quelles ile birer soru kur.","İlk altı yazıyı yönergeleriyle karşılaştır. En zorlandığın yazıyı ilk taslağa bakmadan yeniden yaz.","İki sürümü karşılaştır. Üç hatanı ve nedenlerini aşağıya kaydet.","Fiche 35 · 1–5 • Quel ve edatlarla soru kurma"],[30,"Un séjour à la montagne","7B",40,"4.1–4.2 · 7.5.1 · 9.3 · 14.5","Dağ tatili için biri yemek, biri etkinlik hakkında iki geçmiş zaman sorusu hazırla.","Dağda bir sağlıklı yaşam programına katılan arkadaşına e-posta yaz. Deneyimini sor ve onu evine akşam yemeğine davet et.","Yemek, etkinlik ve evde akşam yemeği daveti var mı?","Fiche 35’ten zorlandığın iki soruyu tekrar çöz."],[30,"Carte postale","6",40,"5.1 · 8.1 · 9.3 · 13.6","Dün, bugün ve yarın için birer fiil seç. Hangisi passé composé, présent veya futur proche gerektiriyor?","Tatilden arkadaşına kartpostal yaz. Gezdiğin yerleri, spor etkinliklerini ve sonraki günlerin planını anlat.","Yaptıkların ve planların birbirinden ayrılıyor mu?","Fiche 16 · 1 • Üç zaman tablosu"],[30,"Mon nouveau stage","8",40,"6.3 · 7.1–7.2 · 16.2–16.4","İş saatlerini söyle. Bir iş arkadaşını qui ile tanımla.","Fransız arkadaşına yeni başladığın stajı anlat. Çalışma saatlerini, görevlerini ve iş arkadaşlarını yaz.","Çalışma saatleri, yaptığın işler ve ekip hakkında bilgi var mı?","Fiche 16 · 2–3 • Zaman seçimi"],[30,"Hier, aujourd’hui, demain","",0,"8.1 · 9.3 · 15.1–15.3","Bir olay ile arka planı ayır. Üç zaman tablosunu hatırla.","Kartpostalını düzelt. Ayrı bir pratik olarak tatilden bir anıyı imparfait ve passé composé ile üç cümlede anlat.","Arka plan ve tamamlanmış olay için hangi zamanları kullandın?","Fiche 16 · 4–5 • Cümle kurma ve zaman seçimi"],[25,"Mes erreurs fréquentes","",0,"9.1–9.2 · 13.5–13.6 · 14.7–14.8","Bir tavsiyeyi emir kipine çevir. Tekrar eden isimleri le, la, les, lui veya y ile değiştir.","Lyon ve Lina metinlerini yeniden oku. İki cümleyi daha doğal hâle getir ve sesli oku.","Zamirlerin neyi karşıladığı açık mı?","Her föyden zorlandığın bir soru seçip cevabı kapatarak çöz."],[30,"Deuxième version","",40,"5.3 · 15.5 · 16.3–16.4","İki bağlaç seç. Qui ve que ile birer kısa cümle kur.","7B veya 8’den zor olanı seç. 15 dakikada notlara bakmadan yeniden yaz.","İlk sürümle karşılaştır. Eksik bilgi ve tekrarlanan hataları düzelt.","Föylerde boş kalan soruları tamamla. Zor fiillerden beşini çek."],[50,"Prêt pour le cours","",0,"Hata listendeki üç başlık","En sık yaptığın üç hatanın kuralını notlara bakmadan anlat. Sonra Word’den doğrula.","Dokuz metnin son hâlini sırala. 2, 5, 6, 7A, 7B ve 8’de en az 40 kelimeyi doğrula. Hocana soracağın üç soruyu yaz.","9 metin ve 5 föy hazır mı? Eksik kaldıysa bu süreyi telafiye ayır.","101 fiilden işaretlediklerini son kez hatırla. 25 alıştırmayı say."]];
+const el=id=>document.getElementById(id), key='cem.fr.atelier.20261221';
+let db={}, blocked=false;
+try{db=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{blocked=true}
+const date=j=>j<11?(21+j)+' Ara':(j-10)+' Oca';
+let now=new Date(), i=Math.max(0,Math.min(13,Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(2026,11,21))/86400000)));
+function save(){
+try{if(blocked)throw Error();localStorage.setItem(key,JSON.stringify(db));el('saved').textContent='Bu tarayıcıya kaydedildi'}catch{blocked=true;el('saved').textContent='Kayıt yapılamadı. Metinleri indir.'}
+}
+function update(){
+let n=0,w=0;
+plan.forEach((d,j)=>{
+const a=db[j]?.tasks||[],k=a.filter(Boolean).length;
+n+=k;if(d[2]&&a[3])w++;
+let b=el('dates').children[j]; b.className=k===5?'done':'';b.setAttribute('aria-current',String(i===j));b.textContent=date(j)+(k===5?' ✓':'');b.title=d[1]+' · '+k+'/5';
+});
+el('stats').textContent=w+'/9 yazı · '+n+'/70 adım';el('meter').value=n;
+const num=el('draft').value.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu)?.length||0,min=plan[i][3];
+el('count').textContent=num+' kelime'+(min?(num>=min?' ✓':' · en az '+min):'');
+}
+function show(j){
+i=j;const [mins,title,id,min,refs,review,prompt,check,exercise]=plan[i];
+const entry=db[i]??={tasks:[],draft:'',errors:''};
+el('day').textContent=date(i)+' · '+mins+' dk';el('subject').textContent=title;
+el('format').textContent=id?'Görsel '+id+' · Production écrite':'Tekrar ve düzeltme';
+el('prompt').textContent=prompt;el('check').textContent=check;
+el('saved').textContent=blocked?'Kayıt kapalı. Yazılarını indir.':'';
+for(const field of ['draft','errors']){
+const box=el(field);box.value=entry[field];box.oninput=()=>{entry[field]=box.value;save();update()}
+}
+el('steps').replaceChildren();
+const verb=i<12?'101 verbes · s. '+(i<6?28:29)+' / '+(i%6+1)+'. satır':'İşaretlediğin fiilleri notsuz hatırla.';
+['Word · '+refs+' — '+review,verb,exercise,id?'Notları kapat ve ilk taslağı yaz.':'Günün tekrarını tamamla.','Yönergeyi, fiilleri ve uyumu kontrol et. Hataları kaydet.'].forEach((task,k)=>{
+const label=document.createElement('label'),box=document.createElement('input'),span=document.createElement('span');
+box.type='checkbox';box.checked=!!entry.tasks[k];box.onchange=()=>{entry.tasks[k]=box.checked;save();update()};span.textContent=task;label.append(box,span);el('steps').append(label)
+});update()
+}
+plan.forEach((d,j)=>{const b=document.createElement('button');b.onclick=()=>show(j);el('dates').append(b)});
+el('switchPlan').onclick=()=>{const off=el('work').hidden=!el('work').hidden;el('root').hidden=!off;el('switchPlan').textContent=off?'← Yazma planına dön':'Kitap planına geç →'};
+el('download').onclick=()=>{
+const data=plan.map((d,j)=>[date(j),d[1],d[2]?'Görsel '+d[2]:'Tekrar',db[j]?.draft||'','Notlar',db[j]?.errors||''].join('\n')).join('\n\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download='Atelier-francais.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};show(i)
+})();
+</script>
 <script id="jsx-source" type="text/plain">const { useState, useEffect, useRef, useMemo } = React;
 
 /* ═══════════════════════════════════════════════════════════
