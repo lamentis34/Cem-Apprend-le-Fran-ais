@@ -24,7 +24,7 @@ const days=[[35,"Portrait de Thomas","1",0,"1.1 · 2.1–2.4 · 3.1–3.3","Kend
 const $=id=>document.getElementById(id),key='cem.fr.suivi.v2',legacy='cem.fr.atelier.20261221',today=new Date(),ms=86400000,dayNum=Math.floor((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(2026,11,21))/ms),stamp=n=>new Date(Date.UTC(2026,11,21+n)).toISOString().slice(0,10),date=n=>new Date(stamp(n)).toLocaleDateString('tr-TR',{day:'numeric',month:'short',timeZone:'UTC'});
 const names=[dayNum>=14?'Bu hafta':'Günlük plan','Yazılar ve föyler','Cahier d’activités','Haftalık tekrar','Daily vocabulary','Ayarlar'];
 const paths=['M3 9L12 2L21 9V21H15V14H9V21H3Z','M5 3H19V21H5ZM9 8H15M9 12H15M9 16H12','M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21','M4 5H20V21H4ZM8 3V7M16 3V7M4 10H20M9 15L11 17L16 13','M6 4H22V17H6ZM2 8V21H17M10 13L13 7L16 13M11 11H15','M3 6H9M13 6H21M3 18H13M17 18H21M9 4H13V8H9ZM13 16H17V20H13Z'];
-let db={},blocked=false,timer,screen=0,day=Math.max(0,Math.min(13,dayNum)),start=14,week=Math.max(0,Math.floor((dayNum-start)/7)),deck=((dayNum%10)+10)%10,idx=0,flip=false;
+let db={},blocked=false,timer,viewIndex=0,day=Math.max(0,Math.min(13,dayNum)),start=14,week=Math.max(0,Math.floor((dayNum-start)/7)),deck=((dayNum%10)+10)%10,idx=0,flip=false;
 const school=Array.from({length:18},(_,i)=>i<4?i:i+4),wk=Math.min(21,week);
 let selected=school.findIndex(x=>x>=wk);if(selected<0)selected=17;
 function toast(msg){$('notice').textContent=msg;$('notice').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,3500)}
@@ -35,7 +35,7 @@ const seq=n=>Array.from({length:n},(_,i)=>i),sum=(s,n)=>seq(n).filter(j=>db[s+j]
 task=(id,title,detail='')=>'<label class="task"><input type="checkbox" id="'+id+'" '+(db[id]?'checked':'')+' onchange="mark(this.id,this.checked)"><span>'+title+(detail?'<small>'+detail+'</small>':'')+'</span></label>',
 bar=(n,m)=>'<div class="bar"><i style="width:'+100*n/m+'%"></i></div>',
 metric=(label,n,m)=>'<div class="metric"><small>'+label+'</small><b>'+n+' / '+m+'</b>'+bar(n,m)+'</div>',
-top=(tag,title,sub)=>'<div class="cap">'+tag+'</div><h1>'+title+'</h1><p>'+sub+'</p>',
+pageHeading=(tag,title,sub)=>'<div class="cap">'+tag+'</div><h1>'+title+'</h1><p>'+sub+'</p>',
 btn=(title,action,active=false)=>'<button class="'+(active?'active':'')+'" onclick="'+action+'">'+title+'</button>',
 note=(r,t='')=>'<div class="note"><b>Önce ders notları · '+r+'</b>'+(t?'<br>'+t:'')+'</div>',
 done=j=>sum('d'+j+'_',5),written=()=>days.filter((d,j)=>d[2]&&db['d'+j+'_3']).length,
@@ -43,12 +43,12 @@ report=()=>'<section class="box"><h3>Hocama haber verdim</h3><small>Dosyayı gü
 const fids=[0,0,1,1,2,2,3,3,4,4,4],fn=['30','4','21','35','16'],prep=j=>fiche[fids[j]]||'11.1.3 · 8.2 · 10.2.1 · 4.2 · 9.2.1';
 function daily(){
 if(dayNum>=14&&dayNum<42)return weekly(wk);
-if(dayNum>=42&&dayNum<70)return top('Şubat · Sınav dönemi','Bu haftanın dersi','Şubatta yalnızca özel ders var. Cahier hedefi 1 Mart’ta devam ediyor.')+'<div class="box" style="margin-top:20px">'+task('w'+week+'_0','Bu haftanın özel dersine katıldım',date(14+7*week)+' – '+date(20+7*week))+'</div>';
+if(dayNum>=42&&dayNum<70)return pageHeading('Şubat · Sınav dönemi','Bu haftanın dersi','Şubatta yalnızca özel ders var. Cahier hedefi 1 Mart’ta devam ediyor.')+'<div class="box" style="margin-top:20px">'+task('w'+week+'_0','Bu haftanın özel dersine katıldım',date(14+7*week)+' – '+date(20+7*week))+'</div>';
 if(dayNum>=70)return weekly(week);
 return dailyDetails()}
 function dailyDetails(){
 const [mins,title,id,min,r,review,prompt,check,ex]=days[day],s='d'+day+'_',number=days.slice(0,day+1).filter(d=>d[2]).length;
-return top('21 Aralık 2026 — 3 Ocak 2027','Günlük plan','Tarihi seç. Önce numaralı konuları gözden geçir, ardından tamamladığın işleri işaretle.')+
+return pageHeading('21 Aralık 2026 — 3 Ocak 2027','Günlük plan','Tarihi seç. Önce numaralı konuları gözden geçir, ardından tamamladığın işleri işaretle.')+
 '<div class="metrics">'+metric('Drive’da yazılan',written(),9)+metric('Tamamlanan gün',days.filter((d,i)=>done(i)===5).length,14)+metric('Hocaya bildirim',sum('s',3),3)+'</div>'+
 '<div class="dates">'+days.map((d,i)=>btn(date(i)+'<small>'+(done(i)===5?'✓ Bitti':done(i)+'/5')+'</small>','day='+i+';render()',day===i)).join('')+'</div>'+
 '<div class="row"><h2>'+date(day)+' · '+title+'</h2><span class="orange">'+mins+' dk · '+done(day)+'/5 adım</span></div><div class="pair"><div class="stack"><section class="box"><div class="cap">01 / Fiiller</div>'+
@@ -56,7 +56,7 @@ task(s+'1',day<12?'101 verbes · Sayfa '+(day<6?28:29)+', '+(day%6+1)+'. satır'
 '<section class="box"><div class="cap">02 / Alıştırma</div>'+note(prep(day),day>=11?'Sırasıyla Fiche 30, 4, 21, 35 ve 16 için.':'Föyü açmadan önce bu başlıklara bak.')+task(s+'2',ex,'Çözümü kendi PDF’inde veya defterinde yap.')+'</section></div>'+
 '<section class="box"><div class="cap">03 / '+(id?'Yazı '+number+' · Görsel '+id+(min?' · En az 40 kelime':''):'Düzeltme')+'</div>'+note(r,review)+task(s+'0','İlgili konuları tekrar ettim')+'<p style="margin-top:14px">'+prompt+'</p>'+task(s+'3',id?'Google Drive’daki dosyama yazdım':'Tekrarı tamamladım')+task(s+'4','Kontrol ettim',check)+'</section></div>'+report()}
 function homework(){
-return top('Ödev takibi','Yazılar ve föyler','Yazılar Google Drive’da kalır. Buradaki işaretler günlük planla ortaktır. Tarihe tıklayarak görev ayrıntılarını aç.')+
+return pageHeading('Ödev takibi','Yazılar ve föyler','Yazılar Google Drive’da kalır. Buradaki işaretler günlük planla ortaktır. Tarihe tıklayarak görev ayrıntılarını aç.')+
 '<div style="margin-top:12px">'+btn('14 günlük takvimi aç','go(6)')+'</div><div class="pair"><div class="stack"><section class="box"><h2>Yazılar · '+written()+'/9</h2>'+days.map((d,i)=>!d[2]?'':'<div style="margin-top:16px">'+btn(date(i),'openDay('+i+')')+' <b>'+d[1]+'</b><small class="orange">Önce §'+d[4]+'</small>'+task('d'+i+'_3','Drive’a yazdım · Görsel '+d[2])+'</div>').join('')+'</section></div><div class="stack">'+report()+'<section class="box"><h2>5 föy · 25 alıştırma</h2>'+fn.map((n,f)=>'<div style="margin-top:16px"><b>Fiche '+n+'</b><small class="orange">Önce §'+fiche[f]+'</small>'+days.map((d,i)=>fids[i]===f&&i!==7?task('d'+i+'_2',date(i)+' · '+d[8].split(' · ')[1]):'').join('')+'</div>').join('')+'</section></div></div>'}
 function openDay(j){day=j;go(6)}
 const halfDone=h=>sum('h'+h+'_',2)===2,period=w=>date(14+7*w)+' – '+date(20+7*w);
@@ -65,14 +65,14 @@ const j=1+Math.floor(h/2),b=h%2,t=topics[j],r=refs[j];
 return '<section class="box"><div class="cap">'+period(school[h])+' · '+(b?'İkinci':'İlk')+' yarı</div><h2>Dossier '+j+' · '+t[0]+'</h2>'+[b,1+b].map((l,k)=>task('h'+h+'_'+k,'Leçon '+(l+1)+' · '+t[l+1], 'Önce §'+r[l]+' → '+(l===1?(b?'Alıştırmaların kalan yarısını çöz.':'Alıştırmaların ilk yarısını çöz.'):'Bu dersin alıştırmalarını çöz.'))).join('')+'</section>'}
 function book(){
 let j=Math.floor(selected/2)+1;
-return top('Alter Ego + 1 · A1','Cahier d’activités','Her hafta yarım dossier. İlk hafta Leçon 1 ve Leçon 2’nin ilk yarısı, ikinci hafta kalan yarı ve Leçon 3. Tek sayıda alıştırma varsa fazladan birini ikinci haftaya bırak.')+
+return pageHeading('Alter Ego + 1 · A1','Cahier d’activités','Her hafta yarım dossier. İlk hafta Leçon 1 ve Leçon 2’nin ilk yarısı, ikinci hafta kalan yarı ve Leçon 3. Tek sayıda alıştırma varsa fazladan birini ikinci haftaya bırak.')+
 '<div class="metrics">'+metric('Biten dossier',seq(9).filter(k=>halfDone(2*k)&&halfDone(2*k+1)).length,9)+metric('Yarım dossier',seq(18).filter(halfDone).length,18)+metric('Alıştırma grubu',seq(18).reduce((v,k)=>v+sum('h'+k+'_',2),0),36)+'</div>'+
 '<div class="box"><h3>Dossier seç</h3><small>Her paneldeki dört adım iki haftayı kapsar. Şubat ayı CFA için boş bırakıldı.</small><div class="grid">'+topics.slice(1).map((t,k)=>btn('<div class="row"><b>D'+(k+1)+' · '+t[0]+'</b><span>'+(sum('h'+k*2+'_',2)+sum('h'+(k*2+1)+'_',2))+'/4</span></div>','selected='+(2*k)+';render();document.getElementById(&quot;halves&quot;).scrollIntoView({block:&quot;nearest&quot;})',j===k+1)).join('')+'</div><small>Başlangıç · Dossier 0 isteğe bağlı. Alfabe ve sayılar için §1.2 ve §2.4.</small></div>'+
 '<div class="grid" id="halves">'+part(2*j-2)+part(2*j-1)+'</div><small>§ numaraları Fransızca Ders Notları’ndaki ilgili konuları gösterir. Türkçe başlıklar tekrar önerisidir. <a href="https://alteregoplus.hachettefle.fr/alter-ego-%2B-1_cahier-d-activites_fr.html" target="_blank" rel="noopener">Hachette ses kayıtları ↗</a></small>'}
 let weekView=wk;
 function weekly(w){
 const h=school.indexOf(w),s='w'+w+'_';
-return top('4 Ocak 2027 itibarıyla','Haftalık tekrar','Bir özel ders ve bir bireysel çalışma günü. Yarım dossier uzun sürerse kaldığın yerden devam et.')+
+return pageHeading('4 Ocak 2027 itibarıyla','Haftalık tekrar','Bir özel ders ve bir bireysel çalışma günü. Yarım dossier uzun sürerse kaldığın yerden devam et.')+
 '<div class="row" style="margin:18px 0"><select aria-label="Hafta" onchange="weekView=Number(this.value);go(3)">'+seq(Math.max(22,w+1)).map(i=>'<option value="'+i+'" '+(w===i?'selected':'')+'>'+period(i)+(i>=4&&i<8?' · CFA':'')+'</option>').join('')+'</select>'+btn('Tüm dossier’ler','go(2)')+'</div>'+
 '<div class="stack"><section class="box"><div class="cap">1. gün · Özel ders</div>'+task(s+0,'Derse katıldım')+'</section>'+
 (w>=4&&w<8?'<div class="box">Şubatta sadece özel ders. 1 Mart’ta Dossier 3 ile devam.</div>':'<section class="box"><div class="cap">2. gün · Bireysel çalışma</div>'+task(s+1,'Bu haftanın konusunu tekrar ettim','20 dk · Yeni ders notlarına bak, sonra notsuz üç örnek kur. A2 başlamadıysa hocanın düzeltmelerini kullan.')+task(s+2,'Kısa uygulamayı tamamladım','Önce §5.3. Yeni konuyu bağlaçlarla üç cümlede kullan. Google Drive’a yaz.')+'</section>'+(h>=0?part(h):'<p>Cahier ekranından eksiklerini seç.</p>')+
@@ -80,27 +80,27 @@ return top('4 Ocak 2027 itibarıyla','Haftalık tekrar','Bir özel ders ve bir b
 function toggleDay(w,i){let id='w'+w+'_'+i;mark(id,!db[id])}
 function vocab(){
 let c=cards[deck][idx],key='v'+deck+'_',n=sum(key,5);
-return top('English → French','Daily vocabulary','Choose a topic. Say the French expression aloud, reveal the answer and use it in a sentence.')+
+return pageHeading('English → French','Daily vocabulary','Choose a topic. Say the French expression aloud, reveal the answer and use it in a sentence.')+
 '<div class="metrics">'+metric('Selected deck',n,5)+metric('Known cards',seq(10).reduce((v,k)=>v+sum('v'+k+'_',5),0),50)+metric('Complete decks',seq(10).filter(i=>sum('v'+i+'_',5)===5).length,10)+'</div>'+
 '<div class="row"><select aria-label="Topic" onchange="deck=Number(this.value);idx=0;flip=false;render()">'+['Basics','Identity','In town','People','Daily routine','Life events','Travel','Food & clothes','Shopping & dining','Housing'].map((x,i)=>'<option value="'+i+'" '+(deck===i?'selected':'')+'>D'+i+' · '+x+'</option>').join('')+'</select><small>Review first · §'+refs[deck].join(' / ')+'</small></div>'+
 '<div class="box card" style="margin-top:18px"><div><div class="cap">Card '+(idx+1)+' of 5 · English</div><div class="word">'+c[0]+'</div>'+(flip?'<h2 class="orange" lang="fr">'+c[1]+'</h2>':'')+btn(flip?'Hide answer':'Show answer','flip=!flip;render()',!flip)+'</div></div>'+
 '<div class="row" style="margin-top:14px">'+btn('← Previous','idx=(idx+4)%5;flip=false;render()')+task(key+idx,'I know this')+btn('Next →','idx=(idx+1)%5;flip=false;render()')+'</div><p>Daily topic changes automatically. Your checkmarks stay saved for each topic.</p>'}
-function settings(){return top('Veri yönetimi','Ayarlar','İlerleme bu cihazın tarayıcısında saklanır. Cihaz değiştirirken JSON yedeğini kullan.')+
+function settings(){return pageHeading('Veri yönetimi','Ayarlar','İlerleme bu cihazın tarayıcısında saklanır. Cihaz değiştirirken JSON yedeğini kullan.')+
 '<div class="stack" style="margin-top:20px"><div class="box stack"><h2>İlerlemeyi yedekle</h2><p>Ödevler, bildirimler, dossier’ler, haftalar ve öğrenilen kartlar kaydedilir. Google Drive’daki yazıların ve eski taslakların bu dosyaya girmez.</p><div class="row">'+btn('JSON indir','backup()',true)+'<label class="file">JSON geri yükle<input type="file" accept=".json,application/json" onchange="restore(this)"></label></div></div><div class="box stack"><h2>Google Drive bağlantısı</h2><p>Ödev belgenin bağlantısını bir kez yapıştır. Yazılar ekranından açabilirsin. Bağlantı yalnızca bu tarayıcıda kalır, yedeğe eklenmez.</p><input type="url" id="url" placeholder="https://docs.google.com/…" style="width:100%;padding:12px;background:#101116;border:1px solid #565766;border-radius:8px">'+btn('Bağlantıyı kaydet','saveUrl()')+'</div></div>'}
 function valid(u){try{let t=new URL(u);return t.protocol==='https:'&&['docs.google.com','drive.google.com'].includes(t.hostname)}catch{return false}}
 function saveUrl(){let u=$('url').value.trim();if(u&&!valid(u))return toast('Google Docs veya Drive bağlantısı gerekli.');try{localStorage.setItem(key+'.url',u);toast('Bağlantı güncellendi.')}catch{toast('Kaydedilemedi.')}}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'cem-fr-2',savedAt:new Date().toISOString(),progress:db},null,2)],{type:'application/json'}));a.download='Francais-'+stamp(dayNum)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 async function restore(input){const file=input.files[0];if(!file)return;try{if(file.size>200000)throw Error();let x=JSON.parse(await file.text());if(x.format!=='cem-fr-2'||!x.progress||typeof x.progress!=='object'||Array.isArray(x.progress)||!Object.entries(x.progress).every(([k,v])=>/^(?:[dhwv][0-9]{1,4}_[0-9]|s[012])$/.test(k)&&typeof v==='boolean'))throw Error();if(confirm('Mevcut işaretler bu yedekteki ilerlemeyle değiştirilsin mi?')){localStorage.setItem(key,JSON.stringify(x.progress));db=x.progress;blocked=false;render();toast('Yedek geri yüklendi.')}}catch{toast('Yedek yüklenemedi. Dosyayı ve depolama iznini kontrol et.')}input.value=''}
 function sidebar(on){$('side').classList.toggle('open',on)}
-function go(i){screen=i;sidebar(false);render();window.scrollTo(0,0)}
+function go(i){viewIndex=i;sidebar(false);render();window.scrollTo(0,0)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')sidebar(false)});
 $('app').addEventListener('click',()=>sidebar(false));
 function render(){
-$('nav').innerHTML=names.map((n,i)=>btn('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[i]+'"/></svg>'+n,'go('+i+')',(screen===6?1:screen)===i)).join('');
-$('app').innerHTML=[daily,homework,book,()=>weekly(weekView),vocab,settings,dailyDetails][screen]();
+$('nav').innerHTML=names.map((n,i)=>btn('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[i]+'"/></svg>'+n,'go('+i+')',(viewIndex===6?1:viewIndex)===i)).join('');
+$('app').innerHTML=[daily,homework,book,()=>weekly(weekView),vocab,settings,dailyDetails][viewIndex]();
 let url='';try{url=localStorage.getItem(key+'.url')||''}catch{}
-if(screen===5)$('url').value=url;
-if([0,1,6].includes(screen)&&(screen!==0||dayNum<14)){const a=document.createElement('a');a.href=valid(url)?url:'https://drive.google.com/';a.textContent=valid(url)?'Ödev dosyamı aç ↗':'Google Drive’ı aç ↗';a.target='_blank';a.rel='noopener';$('app').querySelector('p').after(a)}
+if(viewIndex===5)$('url').value=url;
+if([0,1,6].includes(viewIndex)&&(viewIndex!==0||dayNum<14)){const a=document.createElement('a');a.href=valid(url)?url:'https://drive.google.com/';a.textContent=valid(url)?'Ödev dosyamı aç ↗':'Google Drive’ı aç ↗';a.target='_blank';a.rel='noopener';$('app').querySelector('p').after(a)}
 }
 render();
 </script></body></html>
